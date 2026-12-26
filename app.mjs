@@ -51,7 +51,7 @@ export function createNewWebApp() {
     }
     if (method === 'GET' && pathname === '/') {
       const renderedList = items.map(item => '<li>' + escapeHtml(item.title) + '</li>').join('');
-      const html = template.replace(/<ul id="items">[\s\S]*?<\/ul>/, '<ul id="items">' + renderedList + '</ul>');
+      const html = template.replace(/<ul id="items">[\s\S]*?<\/ul>/, () => '<ul id="items">' + renderedList + '</ul>');
       return { status: 200, headers: htmlHeaders, body: html };
     }
     return { status: 404, headers: jsonHeaders, body: JSON.stringify({ error: 'not-found' }) };
