@@ -48,7 +48,7 @@ export function createNewWebApp() {
       }
 
       const title = typeof payload?.title === 'string' ? payload.title.trim() : '';
-      if (!title) {
+      if (title === '') {
         return { status: 400, headers: jsonHeaders, body: JSON.stringify({ error: 'title-required' }) };
       }
 

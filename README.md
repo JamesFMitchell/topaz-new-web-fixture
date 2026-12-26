@@ -1,1 +1,1 @@
-NEW-WEB synthetic vertical slice (ndjbeien)
+NEW-WEB synthetic vertical slice (ojehepei)
