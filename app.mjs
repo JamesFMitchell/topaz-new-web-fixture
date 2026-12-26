@@ -39,17 +39,19 @@ export function createNewWebApp() {
       } catch {
         return { status: 400, headers: jsonHeaders, body: JSON.stringify({ error: 'invalid-json' }) };
       }
+
       const title = typeof payload?.title === 'string' ? payload.title.trim() : '';
       if (!title) {
         return { status: 400, headers: jsonHeaders, body: JSON.stringify({ error: 'title-required' }) };
       }
+
       const item = { id: items.length + 1, title };
       items.push(item);
       return { status: 201, headers: jsonHeaders, body: JSON.stringify(item) };
     }
     if (method === 'GET' && pathname === '/') {
       const renderedList = items.map(item => '<li>' + escapeHtml(item.title) + '</li>').join('');
-      const html = template.replace(/<ul id="items">[\s\S]*?<\/ul>/, '<ul id="items">' + renderedList + '</ul>');
+      const html = template.replace(/<ul id="items">[\s\S]*?<\/ul>/, () => '<ul id="items">' + renderedList + '</ul>');
       return { status: 200, headers: htmlHeaders, body: html };
     }
     return { status: 404, headers: jsonHeaders, body: JSON.stringify({ error: 'not-found' }) };
