@@ -47,7 +47,8 @@ export function createNewWebApp() {
         return { status: 400, headers: jsonHeaders, body: JSON.stringify({ error: 'invalid-json' }) };
       }
 
-      const title = typeof payload?.title === 'string' ? payload.title.trim() : '';
+      const rawTitle = payload?.title;
+      const title = typeof rawTitle === 'string' ? rawTitle.trim() : '';
       if (!title) {
         return { status: 400, headers: jsonHeaders, body: JSON.stringify({ error: 'title-required' }) };
       }
